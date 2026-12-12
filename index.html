@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1c24" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>토익 비즈니스 영단어</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#123645);--land:light-dark(#fbfbf2,#0d1c24);--card:light-dark(#ffffff,#14303d);
+--ink:light-dark(#13242e,#e8f0ec);--mute:light-dark(#4f626b,#a3b9c0);--line:light-dark(#dadecd,#264b5c);
+--brown:light-dark(#a8551b,#e8a06a);--mag:light-dark(#d6127e,#ff62ae);--onmag:light-dark(#ffffff,#1a0711);
+--ok:light-dark(#17774a,#62d69e);--okbg:light-dark(#e1f3e8,#16392b);--bad:light-dark(#bf2339,#ff808a);--badbg:light-dark(#fbe4e7,#45202a);
+--tip:light-dark(#fdf0c8,#3a3218);
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto}
+.hero{background:var(--sea);padding:calc(14px + env(safe-area-inset-top)) 16px 28px;position:relative;overflow:hidden}
+.hero svg.topo{position:absolute;right:-60px;top:-40px;width:420px;height:420px;color:var(--brown);opacity:.28;pointer-events:none}
+.hero .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.top span:last-child{font-weight:400;color:var(--mute);font-size:13px}
+h1{font:800 clamp(44px,12vw,64px)/1 var(--sans);margin:18px 0 6px;letter-spacing:-.02em}
+h1 small{font-size:.42em;font-weight:600;color:var(--brown);margin-left:6px}
+.sub{margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:grid;gap:12px;margin:0 0 18px;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:12px}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sea);flex:none}
+.steps li.done .num{background:var(--ok);color:var(--card)}
+.steps b{flex:1}
+.steps span{color:var(--mute);font-size:14px;text-align:right}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--mag);color:var(--onmag);font-weight:800;font-size:18px;padding:0 14px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn+.btn{margin-top:10px}
+.btn.sm{font-size:16px;padding:0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--land);border:1px solid var(--line)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+main{padding:20px 16px calc(110px + env(safe-area-inset-bottom))}
+h2{font:800 30px/1.1 var(--sans);margin:0 0 6px}
+h3{font:700 17px/1.3 var(--sans);margin:24px 0 10px}
+.lead{margin:0 0 16px;color:var(--mute)}
+details.panel+details.panel{margin-top:12px}
+details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.field:first-of-type{margin-top:12px}
+select,input[type=search]{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+select{max-width:55%}
+input[type=search]{width:100%}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--mag);flex:none}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.hbtn{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;flex:none}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{border:0;background:none;min-height:58px;font-size:14px;color:var(--mute)}
+nav.tabs button[aria-current=page]{color:var(--mag);font-weight:700;box-shadow:inset 0 3px 0 var(--mag)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}
+.row .en{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.row .ko{color:var(--mute);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;display:inline-block}
+.dot.l{background:var(--brown)}.dot.m{background:var(--ok)}
+.badge{font-size:13px;color:var(--bad);font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.setsel{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.setsel button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.setsel button[aria-pressed=true]{background:var(--ink);color:var(--land);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:600px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:800 36px/1 var(--sans);margin-bottom:4px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.hot b{color:var(--mag)}
+.bar{display:grid;grid-template-columns:58px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.track{height:12px;background:var(--sea);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--brown)}
+.bar.done .track i{background:var(--ok)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px}
+.cal i{aspect-ratio:1;border-radius:6px;background:var(--sea)}
+.cal i.on{background:var(--mag)}
+.cal i.now{outline:2px solid var(--ink)}
+.empty{padding:28px 0;color:var(--mute);text-align:center}
+#study{position:fixed;inset:0;background:var(--land);display:flex;flex-direction:column;z-index:10}
+.sbar{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));max-width:720px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;flex:none}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--sea);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--mag);width:0;transition:width .3s}
+.cnt{font-size:14px;color:var(--mute);min-width:60px;text-align:right}
+.stage{flex:1;overflow-y:auto;padding:8px 16px 16px;max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qlabel{margin:0;font-size:14px;color:var(--brown);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.card.tall{min-height:44vh;justify-content:center;cursor:pointer}
+.wrow,.exrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exrow{align-items:flex-start}
+.word{font:800 clamp(34px,9vw,52px)/1.08 var(--sans);margin:0;overflow-wrap:anywhere}
+.word.kr{font-size:clamp(26px,7vw,38px)}
+.pos{font-size:15px;color:var(--brown);font-weight:600}
+.ko{font-size:22px;font-weight:700;margin:6px 0 0}
+.ex{font-size:18px;line-height:1.5;margin:0}
+.exko{color:var(--mute);font-size:15px;margin:0}
+.hint{color:var(--mute);margin:12px 0 0}
+.back{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+mark{background:none;color:var(--mag);font-weight:800}
+.spk{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--sea);display:inline-grid;place-items:center;flex:none;color:var(--ink);padding:0}
+.spk svg{width:22px;height:22px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;font-size:14px}
+.tq{gap:14px;padding:20px 18px}
+.tqtop{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--sea);font-weight:600}
+.tag.due{background:var(--ok);color:var(--card)}
+.tag.warn{background:var(--badbg);color:var(--bad)}
+.kos{font-size:20px;font-weight:700;margin:4px 0 0;line-height:1.5}
+.kos mark{color:var(--ok)}
+.tip{margin:0;padding:12px 14px;border-radius:14px;background:var(--tip);font-size:15px;line-height:1.5}
+.big{font:600 clamp(22px,6vw,28px)/1.8 var(--sans);margin:0;overflow-wrap:anywhere}
+.fill{display:inline-block;background:var(--sea);border-radius:10px;padding:0 8px;margin:0 2px;color:var(--ok);font-weight:800;line-height:1.5}
+.fill.bad{background:var(--badbg);color:var(--bad)}
+.fill.ok{background:var(--okbg)}
+.cin{border:0;border-bottom:2px solid var(--mag);background:transparent;font:800 clamp(22px,6vw,28px)/1.4 var(--sans);color:var(--ink);padding:0 2px;max-width:70vw;outline:none}
+.shape{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.slot{display:inline-flex;gap:3px}
+.slot i{width:17px;height:26px;border-bottom:2px solid var(--brown);font:700 18px/26px var(--sans);font-style:normal;text-align:center}
+.slotn{font-size:13px;color:var(--mute)}
+.hints{display:flex;gap:8px;flex-wrap:wrap}
+.msg{margin:0;color:var(--brown);font-weight:700}
+.fbt2{margin:0;font-weight:700;font-size:15px}
+.fbt2.ok{color:var(--ok)}.fbt2.bad{color:var(--bad)}
+s{color:var(--bad)}
+.sfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;display:flex;gap:10px}
+.sfoot .btn{flex:1;margin:0}
+.mute{color:var(--mute)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--ink);color:var(--land);padding:12px 16px;border-radius:12px;z-index:30;font-size:15px}
+.err{padding:40px 20px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="v-home">
+  <header class="hero">
+    <svg class="topo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M100 22c40 0 70 30 72 70s-28 82-74 84-76-34-74-80 36-74 76-74z"/><path d="M101 42c30 0 52 22 53 52s-21 61-55 62-57-25-55-59 27-55 57-55z"/><path d="M102 62c20 0 34 15 35 34s-14 40-36 41-37-17-36-39 17-36 37-36z"/><path d="M103 82c10 0 17 7 17 17s-7 19-17 19-18-8-17-19 7-17 17-17z"/></svg>
+    <div class="wrap">
+      <div class="top"><span>토익·비즈니스 영단어</span><span>이 기기에 저장</span></div>
+      <h1 id="dayTitle">불러오는 중</h1>
+      <p class="sub" id="daySub"></p>
+      <div class="panel">
+        <ol class="steps" id="steps"></ol>
+        <div id="homeBtns"></div>
+        <div class="chips" id="chips" aria-label="오늘의 단어"></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="panel">
+      <summary>소리 설정</summary>
+      <label class="field"><span>카드와 정답에서 자동으로 발음 듣기</span><input type="checkbox" id="optAuto"></label>
+      <label class="field"><span>말하기 속도</span><select id="optRate"><option value="0.8">느리게</option><option value="1">보통</option><option value="1.2">빠르게</option></select></label>
+      <label class="field"><span>목소리</span><select id="optVoice"><option value="">자동 (미국 영어)</option></select></label>
+      <div class="field"><span id="sndStat">소리를 확인하는 중이에요.</span><button class="hbtn" data-act="sndTest">소리 테스트</button></div>
+      <p class="note">휴대폰에 설치된 영어 목소리로 읽어요. 소리가 안 나면 무음 모드와 미디어 볼륨을 확인해 주세요.</p>
+    </details>
+    <details class="panel">
+      <summary>기록 백업</summary>
+      <p class="note">학습 기록은 이 휴대폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우기 전이나 기기를 바꿀 때 파일로 내보내 두세요.</p>
+      <div class="field"><span>기록을 파일로 저장</span><button class="hbtn" data-act="export">내보내기</button></div>
+      <div class="field"><span>저장한 파일에서 기록 복원</span><button class="hbtn" data-act="import">불러오기</button></div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </details>
+  </main>
+</section>
+
+<section id="v-wrong" hidden>
+  <main class="wrap">
+    <h2>오답노트</h2>
+    <p class="lead">한 번이라도 틀린 단어예요. 아직 덜 익힌 단어가 위에 있어요.</p>
+    <div id="wrongBtn"></div>
+    <div id="wrongList"></div>
+  </main>
+</section>
+
+<section id="v-list" hidden>
+  <main class="wrap">
+    <h2>단어장</h2>
+    <p class="lead" id="listLead"></p>
+    <input type="search" id="q" placeholder="영어나 뜻으로 찾기" aria-label="단어 찾기" autocomplete="off">
+    <div class="setsel" id="setsel"></div>
+    <div class="legend"><span><i class="dot"></i>아직 안 배움</span><span><i class="dot l"></i>익히는 중</span><span><i class="dot m"></i>외움</span></div>
+    <div id="listBtn"></div>
+    <div id="listRows"></div>
+    <p class="note">단어 목록 출처: Day 16부터의 650단어는 <a href="https://www.newgeneralservicelist.com/toeic-service-list" target="_blank" rel="noopener noreferrer">TOEIC Service List 1.2</a> (Browne &amp; Culligan, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)에서 골랐어요. 한국어 뜻과 예문은 이 앱용으로 새로 썼고, words.json은 같은 CC BY-SA 4.0으로 공개해요.</p>
+  </main>
+</section>
+
+<section id="v-stats" hidden>
+  <main class="wrap">
+    <h2>학습 기록</h2>
+    <p class="lead" id="statsLead"></p>
+    <div class="kpis" id="kpis"></div>
+    <h3>최근 4주</h3>
+    <div class="cal" id="cal"></div>
+    <h3>Day별 진행</h3>
+    <div id="bars"></div>
+    <p class="note">외움은 다음 복습이 3주 이상 뒤로 잡힌 단어예요. 막대는 두 번 이상 연달아 맞힌 단어의 비율이에요.</p>
+  </main>
+</section>
+
+<nav class="tabs" aria-label="메뉴">
+  <button data-act="tab" data-v="home" aria-current="page">오늘</button>
+  <button data-act="tab" data-v="wrong">오답노트</button>
+  <button data-act="tab" data-v="list">단어장</button>
+  <button data-act="tab" data-v="stats">기록</button>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="study" hidden role="dialog" aria-modal="true" aria-label="학습">
+  <div class="sbar"><button class="x" data-act="close" aria-label="닫기">×</button><div class="prog"><i id="progI"></i></div><span class="cnt" id="cnt"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="sfoot" id="sfoot"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
