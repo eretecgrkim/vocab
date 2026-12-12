@@ -91,7 +91,6 @@ nav.tabs button[aria-current=page]{color:var(--mag);font-weight:700;box-shadow:i
 .bar.done .track i{background:var(--ok)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px}
 .cal i{aspect-ratio:1;border-radius:6px;background:var(--sea)}
-.cal i.on{background:var(--mag)}
 .cal i.now{outline:2px solid var(--ink)}
 .empty{padding:28px 0;color:var(--mute);text-align:center}
 #study{position:fixed;inset:0;background:var(--land);display:flex;flex-direction:column;z-index:10}
@@ -145,6 +144,73 @@ s{color:var(--bad)}
 .mute{color:var(--mute)}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--ink);color:var(--land);padding:12px 16px;border-radius:12px;z-index:30;font-size:15px}
 .err{padding:40px 20px;text-align:center}
+
+/* v2 */
+.hero{padding-bottom:20px}
+.hero h1{font:800 clamp(30px,8vw,40px)/1.1 var(--sans);margin:14px 0 14px}
+.streak{padding:16px 18px;margin-bottom:12px}
+.streak .hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-weight:800;font-size:19px}
+.streak .hd em{font-style:normal;color:var(--mag)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;text-align:center}
+.week .dd{display:grid;place-items:center;width:100%;max-width:40px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;background:var(--sea);color:var(--card)}
+.week .dd svg{width:58%;height:58%}
+.week li.did .dd{background:light-dark(#f2a7cc,#7a2d55)}
+.week li.goal .dd{background:var(--mag)}
+.week li.now .dd{outline:2px solid var(--ink);outline-offset:2px}
+.week small{font-size:12px;color:var(--mute)}
+.goalcard .acc{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mag)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.gtop h2{font:800 26px/1.2 var(--sans);margin:0}
+.goalline{display:flex;align-items:center;gap:6px;color:var(--mute);margin-top:4px}
+.goalline b{font:800 26px/1 var(--sans);color:var(--ink)}
+.pen{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;color:var(--mute)}
+.pen svg{width:18px;height:18px}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:100%;height:100%}
+.ring .rbg{fill:none;stroke:var(--sea);stroke-width:9}
+.ring .rfg{fill:none;stroke:var(--mag);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .4s}
+.ring .rfg.full{stroke:var(--ok)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px/1 var(--sans)}
+.ring b small{font-size:13px}
+.goalpick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.goalpick button{min-height:40px;min-width:52px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.goalpick button[aria-pressed=true]{background:var(--ink);color:var(--land);border-color:var(--ink)}
+.num svg{width:18px;height:18px}
+.btn.star{background:light-dark(#6b3fe0,#a58bff);color:light-dark(#fff,#160b33)}
+.vocab{margin-bottom:12px}
+.vocab .nums{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 10px}
+.vocab .nums div{font-size:13px;color:var(--mute)}
+.vocab .nums b{display:block;font:800 26px/1.1 var(--sans);color:var(--ink)}
+.vbar{display:flex;height:12px;background:var(--sea);border-radius:99px;overflow:hidden}
+.vbar i{display:block;height:100%}.vbar i.m{background:var(--ok)}.vbar i.l{background:var(--brown)}
+.tabs .cnt2{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--bad);color:var(--card);font-size:11px;font-weight:800;line-height:18px;vertical-align:1px}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.word.sm{font-size:30px}
+.mute.sm,.sm{font-size:14px}
+.tq.isok{border-color:var(--ok)}
+.tq.isbad{border-color:var(--bad)}
+.fill{transition:background .15s,color .15s}
+.fill.ok .cin{color:var(--ok)}
+.fill .cin{color:var(--ink)}
+.tools{display:flex;justify-content:space-around;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tool{background:none;border:0;min-height:44px;padding:0 8px;font-size:14px;font-weight:700;color:var(--mute)}
+.tool[aria-pressed=true]{color:var(--mag)}
+.tool em{font-style:normal;display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:var(--card);font-size:12px;line-height:20px}
+.card.info{gap:8px;padding:18px}
+.bigbtn{flex:1;min-height:88px;border:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:15px;color:#fff;padding:6px}
+.bigbtn svg{width:30px;height:30px}
+.bigbtn.slow{background:light-dark(#a35ee8,#7d45bd)}
+.bigbtn.again{background:light-dark(#8656e6,#6a44c2)}
+.bigbtn.nextq{background:light-dark(#5a5ae6,#4a4acc)}
+.week7,.due7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.vb{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}
+.vbc{flex:1;width:70%;max-width:34px;display:flex;flex-direction:column-reverse;background:var(--sea);border-radius:8px;overflow:hidden}
+.vbc i{display:block;width:100%}.vbc i.n{background:var(--mag)}.vbc i.r{background:var(--brown)}.vbc i.f{background:light-dark(#5a5ae6,#8b8bff)}
+.vbv{font-size:12px;font-weight:700;min-height:16px}
+.vb small{font-size:12px;color:var(--mute)}
+.cal i.goal{background:var(--mag)}
+.cal i.on{background:light-dark(#f2a7cc,#7a2d55)}
+.err{padding:12px 0;text-align:left;color:var(--bad)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -153,17 +219,39 @@ s{color:var(--bad)}
   <header class="hero">
     <svg class="topo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M100 22c40 0 70 30 72 70s-28 82-74 84-76-34-74-80 36-74 76-74z"/><path d="M101 42c30 0 52 22 53 52s-21 61-55 62-57-25-55-59 27-55 57-55z"/><path d="M102 62c20 0 34 15 35 34s-14 40-36 41-37-17-36-39 17-36 37-36z"/><path d="M103 82c10 0 17 7 17 17s-7 19-17 19-18-8-17-19 7-17 17-17z"/></svg>
     <div class="wrap">
-      <div class="top"><span>토익·비즈니스 영단어</span><span>이 기기에 저장</span></div>
-      <h1 id="dayTitle">불러오는 중</h1>
-      <p class="sub" id="daySub"></p>
-      <div class="panel">
+      <div class="top"><span>토익·비즈니스 영단어</span><span id="dateLine"></span></div>
+      <h1>오늘의 어휘</h1>
+      <div class="panel streak">
+        <p class="hd"><span>연속 학습</span><em id="streakN">불러오는 중</em></p>
+        <ul class="week" id="week" aria-label="최근 7일 학습. 진한 색은 목표 달성, 연한 색은 학습한 날"></ul>
+      </div>
+      <div class="panel goalcard">
+        <p class="acc" id="acc"></p>
+        <div class="gtop">
+          <div><h2>어휘 학습</h2><div class="goalline">하루 목표 <b id="goalN">40</b> 개 <button class="pen" data-act="editGoal" aria-label="하루 목표 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div></div>
+          <div class="ring" id="ring" role="img"></div>
+        </div>
+        <div class="goalpick" id="goalPick" hidden aria-label="하루 목표 고르기"></div>
         <ol class="steps" id="steps"></ol>
         <div id="homeBtns"></div>
-        <div class="chips" id="chips" aria-label="오늘의 단어"></div>
+        <div class="chips" id="chips" aria-label="오늘의 새 단어"></div>
       </div>
     </div>
   </header>
   <main class="wrap">
+    <div class="panel vocab">
+      <h3 style="margin:0">내 어휘력</h3>
+      <div class="nums"><div><b id="vLearned">0</b>배운 단어</div><div><b id="vMast">0</b>외운 단어</div><div><b id="vTotal">0</b>전체</div></div>
+      <div class="vbar" id="vBar"></div>
+      <p class="note" id="vEta"></p>
+    </div>
+    <details class="panel">
+      <summary>학습 설정</summary>
+      <label class="field"><span>새 단어는 카드로 먼저 보기</span><input type="checkbox" id="optCards"></label>
+      <label class="field"><span>추가 어휘 한 번에</span><select id="optExtra"><option value="5">5개</option><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option></select></label>
+      <label class="field"><span>입력·정답 효과음</span><input type="checkbox" id="optSfx"></label>
+      <p class="note">하루 목표는 새로 맞힐 단어 수예요. 복습할 단어는 목표와 별개로 먼저 나와요.</p>
+    </details>
     <details class="panel">
       <summary>소리 설정</summary>
       <label class="field"><span>카드와 정답에서 자동으로 발음 듣기</span><input type="checkbox" id="optAuto"></label>
@@ -181,7 +269,6 @@ s{color:var(--bad)}
     </details>
   </main>
 </section>
-
 <section id="v-wrong" hidden>
   <main class="wrap">
     <h2>오답노트</h2>
@@ -196,11 +283,12 @@ s{color:var(--bad)}
     <h2>단어장</h2>
     <p class="lead" id="listLead"></p>
     <input type="search" id="q" placeholder="영어나 뜻으로 찾기" aria-label="단어 찾기" autocomplete="off">
-    <div class="setsel" id="setsel"></div>
+    <div class="setsel" id="setsel" aria-label="묶음"></div>
+    <div class="setsel" id="stsel" aria-label="상태"></div>
     <div class="legend"><span><i class="dot"></i>아직 안 배움</span><span><i class="dot l"></i>익히는 중</span><span><i class="dot m"></i>외움</span></div>
     <div id="listBtn"></div>
     <div id="listRows"></div>
-    <p class="note">단어 목록 출처: Day 16부터의 650단어는 <a href="https://www.newgeneralservicelist.com/toeic-service-list" target="_blank" rel="noopener noreferrer">TOEIC Service List 1.2</a> (Browne &amp; Culligan, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)에서 골랐어요. 한국어 뜻과 예문은 이 앱용으로 새로 썼고, words.json은 같은 CC BY-SA 4.0으로 공개해요.</p>
+    <p class="note">단어 목록 출처: 601번째부터의 650단어는 <a href="https://www.newgeneralservicelist.com/toeic-service-list" target="_blank" rel="noopener noreferrer">TOEIC Service List 1.2</a> (Browne &amp; Culligan, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)에서 골랐어요. 한국어 뜻과 예문은 이 앱용으로 새로 썼고, words.json은 같은 CC BY-SA 4.0으로 공개해요.</p>
   </main>
 </section>
 
@@ -209,9 +297,15 @@ s{color:var(--bad)}
     <h2>학습 기록</h2>
     <p class="lead" id="statsLead"></p>
     <div class="kpis" id="kpis"></div>
+    <h3>최근 7일 학습량</h3>
+    <div class="week7" id="week7"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--mag)"></i>새 단어</span><span><i class="dot l"></i>복습</span></div>
+    <h3>앞으로 7일 복습 예정</h3>
+    <div class="due7" id="due7"></div>
     <h3>최근 4주</h3>
     <div class="cal" id="cal"></div>
-    <h3>Day별 진행</h3>
+    <div class="legend"><span><i class="dot" style="background:var(--mag)"></i>목표 달성</span><span><i class="dot" style="background:light-dark(#f2a7cc,#7a2d55)"></i>학습함</span></div>
+    <h3>묶음별 진행</h3>
     <div id="bars"></div>
     <p class="note">외움은 다음 복습이 3주 이상 뒤로 잡힌 단어예요. 막대는 두 번 이상 연달아 맞힌 단어의 비율이에요.</p>
   </main>
@@ -219,7 +313,7 @@ s{color:var(--bad)}
 
 <nav class="tabs" aria-label="메뉴">
   <button data-act="tab" data-v="home" aria-current="page">오늘</button>
-  <button data-act="tab" data-v="wrong">오답노트</button>
+  <button data-act="tab" data-v="wrong">오답노트<span class="cnt2" id="wrongCount" hidden></span></button>
   <button data-act="tab" data-v="list">단어장</button>
   <button data-act="tab" data-v="stats">기록</button>
 </nav>

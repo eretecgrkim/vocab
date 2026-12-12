@@ -1,5 +1,5 @@
 // 오프라인용 서비스 워커: 파일을 바꿔 올렸다면 아래 버전 숫자를 올려 주세요.
-const V = 'toeic-vocab-2';
+const V = 'toeic-vocab-3';
 const FILES = ['./', './index.html', './app.js', './words.json', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
