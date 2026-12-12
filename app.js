@@ -610,6 +610,29 @@ $('#importFile').addEventListener('change', e => { importData(e.target.files[0])
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && study.hidden && W.length) render(); });
 
 /* ===== 시작 ===== */
+// 화면(index.html)과 코드(app.js)의 버전이 다르면 예전 파일이 섞여 있는 것이므로 한 번 새로 받음
+const APPV = '4';
+function repairBox(msg) {
+  const box = $('#homeBtns'); if (!box) return;
+  box.innerHTML = `<p class="err">${esc(msg)}</p><button class="btn" id="repairBtn">새 버전으로 다시 불러오기</button>`;
+  $('#repairBtn').addEventListener('click', repair);
+}
+function repair() {
+  const done = () => location.reload();
+  try {
+    Promise.all([
+      'caches' in window ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : null,
+      'serviceWorker' in navigator ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))) : null
+    ]).then(done, done);
+  } catch (e) { done(); }
+}
+if (document.documentElement.dataset.v !== APPV) {
+  let tried = false; try { tried = sessionStorage.getItem('vocab-fix') === APPV; sessionStorage.setItem('vocab-fix', APPV); } catch (e) {}
+  if (!tried) { repair(); return; }
+  repairBox('예전 파일과 새 파일이 섞여 있어요. 아래 버튼을 눌러 주세요. 학습 기록은 지워지지 않아요.');
+  return;
+}
+window.addEventListener('error', () => { if (!W.length) repairBox('화면을 여는 중에 문제가 생겼어요. 아래 버튼을 눌러 주세요. 학습 기록은 지워지지 않아요.'); });
 fetch('words.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   const seen = new Set();
   W = (Array.isArray(data) ? data : []).filter(x => x && typeof x.en === 'string' && typeof x.ex === 'string' && /\[.+?\]/.test(x.ex) && !seen.has(x.en.toLowerCase()) && seen.add(x.en.toLowerCase()))
@@ -620,10 +643,15 @@ fetch('words.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(
   load();
   ensureToday(); save();
   render();
-}).catch(() => {
+}).catch(err => {
+  if (W.length) { repairBox('화면을 그리는 중에 문제가 생겼어요 (' + (err && err.message || err) + '). 아래 버튼을 눌러 주세요. 학습 기록은 지워지지 않아요.'); return; }
   $('#streakN').textContent = '';
   $('#homeBtns').innerHTML = '<p class="err">단어를 못 불러왔어요. words.json 파일이 index.html과 같은 곳에 있는지 확인해 주세요. PC에서 파일을 바로 열면 동작하지 않고, GitHub Pages 주소로 열어야 해요.</p>';
 });
 if (hasWeb()) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {} setTimeout(loadVoices, 1500); }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded && study.hidden) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
+}
 })();

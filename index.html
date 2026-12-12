@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-v="4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -233,7 +233,7 @@ s{color:var(--bad)}
         </div>
         <div class="goalpick" id="goalPick" hidden aria-label="하루 목표 고르기"></div>
         <ol class="steps" id="steps"></ol>
-        <div id="homeBtns"></div>
+        <div id="homeBtns"><p class="note" id="bootMsg">단어를 불러오는 중이에요. 계속 이 글자만 보이면 앱을 완전히 닫았다가 다시 열어 주세요.</p></div>
         <div class="chips" id="chips" aria-label="오늘의 새 단어"></div>
       </div>
     </div>
@@ -324,6 +324,6 @@ s{color:var(--bad)}
   <div class="stage" id="stage"></div>
   <div class="sfoot" id="sfoot"></div>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
