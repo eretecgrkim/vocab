@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-v="4">
+<html lang="ko" data-v="8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -74,6 +74,7 @@ nav.tabs button[aria-current=page]{color:var(--mag);font-weight:700;box-shadow:i
 .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;display:inline-block}
 .dot.l{background:var(--brown)}.dot.m{background:var(--ok)}
 .badge{font-size:13px;color:var(--bad);font-weight:700;white-space:nowrap}
+.badge.wt{color:inherit;opacity:.7;font-variant-numeric:tabular-nums}#waitT{font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .setsel{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
@@ -212,6 +213,18 @@ s{color:var(--bad)}
 .cal i.on{background:light-dark(#f2a7cc,#7a2d55)}
 .err{padding:12px 0;text-align:left;color:var(--bad)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.big.q{line-height:2.5;padding-top:8px}
+.big .fill[data-n]{position:relative}
+.big .fill[data-n]::before{content:attr(data-n);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:1px;font:700 12px/1 var(--sans);color:var(--mute);white-space:nowrap;pointer-events:none}
+.cmp{display:grid;gap:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--land)}
+.cmprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.cmprow .lab{flex:none;width:68px;font-size:13px;font-weight:700;color:var(--mute)}
+.cmprow .w{font:800 20px/1.3 var(--sans);letter-spacing:.02em}
+.cmprow.bad .w{color:var(--bad)}.cmprow.ok .w{color:var(--ok)}
+.cmprow .m{font-size:14px;color:var(--ink)}
+.cmprow del{text-decoration:line-through;background:var(--badbg);color:var(--bad);border-radius:3px}
+.cmprow ins{text-decoration:underline 3px;text-underline-offset:3px;background:var(--okbg);color:var(--ok);border-radius:3px}
+.cmp .why{margin:2px 0 0;font-size:15px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -248,6 +261,7 @@ s{color:var(--bad)}
     <details class="panel">
       <summary>학습 설정</summary>
       <label class="field"><span>새 단어는 카드로 먼저 보기</span><input type="checkbox" id="optCards"></label>
+      <label class="field"><span>새 단어에 섞는 복습</span><select id="optMix"><option value="0">섞지 않기 (새 단어 뒤에 따로)</option><option value="20">새 단어의 20%</option><option value="30">새 단어의 30%</option><option value="50">새 단어의 50%</option></select></label>
       <label class="field"><span>추가 어휘 한 번에</span><select id="optExtra"><option value="5">5개</option><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option></select></label>
       <label class="field"><span>입력·정답 효과음</span><input type="checkbox" id="optSfx"></label>
       <p class="note">하루 목표는 새로 맞힐 단어 수예요. 복습할 단어는 목표와 별개로 먼저 나와요.</p>
@@ -307,7 +321,7 @@ s{color:var(--bad)}
     <div class="legend"><span><i class="dot" style="background:var(--mag)"></i>목표 달성</span><span><i class="dot" style="background:light-dark(#f2a7cc,#7a2d55)"></i>학습함</span></div>
     <h3>묶음별 진행</h3>
     <div id="bars"></div>
-    <p class="note">외움은 다음 복습이 3주 이상 뒤로 잡힌 단어예요. 막대는 두 번 이상 연달아 맞힌 단어의 비율이에요.</p>
+    <p class="note">외움은 다음 복습이 두 달 이상 뒤로 잡힌 단어예요. 힌트 없이 바로 맞히면 한 달 뒤에, 힌트를 쓰면 며칠 안에 다시 복습해요. 막대는 두 번 이상 연달아 맞힌 단어의 비율이에요.</p>
   </main>
 </section>
 
@@ -324,6 +338,6 @@ s{color:var(--bad)}
   <div class="stage" id="stage"></div>
   <div class="sfoot" id="sfoot"></div>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
