@@ -1,6 +1,6 @@
 // 오프라인용 서비스 워커: 파일을 바꿔 올렸다면 아래 버전 숫자를 올려 주세요.
 // 인터넷이 되면 항상 새 파일을 먼저 받고, 안 될 때만 저장해 둔 파일을 씀.
-const V = 'toeic-vocab-8';
+const V = 'toeic-vocab-9';
 const FILES = ['./', './index.html', './app.js', './words.json', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V)

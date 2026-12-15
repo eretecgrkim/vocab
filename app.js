@@ -233,7 +233,7 @@ function renderCard() {
     <div class="pos">${esc(w.pos)} ${esc(POSK[w.pos] || '')}</div>
     ${Q.flip ? `<div class="back"><p class="ko">${esc(w.ko)}</p><div class="exrow"><p class="ex" lang="en">${hl(w.ex)}</p>${spk(id, 'e')}</div><p class="exko">${esc(w.exko)}</p></div>` : `<p class="hint">카드를 누르면 뜻과 예문이 보여요</p>`}
   </div>
-  <div class="links"><button class="link" data-act="known">이미 아는 단어예요</button><button class="link" data-act="skipCards">카드 건너뛰고 바로 문제 풀기</button></div>`;
+  <div class="links"><button class="link" data-act="known">이미 아는 단어예요</button><button class="link" data-act="skipCards">바로 문제 풀기</button></div>`;
   sfoot.innerHTML = `<button class="btn ghost" data-act="prev" ${Q.idx ? '' : 'disabled'}>이전</button><button class="btn" data-act="${Q.flip ? 'next' : 'flip'}">${Q.flip ? (Q.idx === n - 1 ? '카드 끝' : '다음') : '뜻 보기'}</button>`;
   if (!Q.flip && S.meta.auto) speak(w.en);
 }
@@ -247,7 +247,7 @@ function cardMove(d) {
 function cardsEnd() {
   bar(1, '카드 끝');
   stage.innerHTML = `<div class="card tall"><p class="qlabel">카드를 다 봤어요</p><p class="word kr">이제 예문 빈칸에 직접 써 볼게요</p><p class="mute">틀린 단어는 몇 문제 뒤에 다시 나오고, 내일 복습에도 나와요.</p></div>`;
-  sfoot.innerHTML = `<button class="btn" data-act="go">빈칸 쓰기 시작</button>`;
+  sfoot.innerHTML = `<button class="btn" data-act="go">문제 풀기</button>`;
 }
 function markKnown(id) {
   const t = today();
@@ -452,7 +452,7 @@ function waitScreen() {
     <p style="margin:0">다시 볼 단어 ${L.length}개가 시간이 되기를 기다리고 있어요. 이 화면을 두면 시간이 될 때 바로 이어서 나와요.</p>
     <p class="mute sm" style="margin:0">기다리기 싫으면 지금 바로 풀거나, 오늘은 여기까지 해도 돼요. 이 단어들은 내일 복습에도 다시 나와요.</p></div>
     <p class="qlabel">다시 볼 단어</p><div>${L.map(x => rowHtml(BY[x.id], `<span class="badge wt" data-due="${x.due}"></span>`)).join('')}</div>`;
-  sfoot.innerHTML = `<button class="btn ghost" data-act="close">오늘은 여기까지</button><button class="btn" data-act="reNow">${L.length}개 지금 풀기</button>`;
+  sfoot.innerHTML = `<button class="btn ghost" data-act="close">그만하기</button><button class="btn" data-act="reNow">지금 풀기</button>`;
   const tick = () => {
     if (!Q || study.hidden || !$('#waitT')) return stopWait();
     const nx = learnNext(); if (!nx) return nextQ();
@@ -477,10 +477,13 @@ function resultMsg(c) {
   const why = !c.ok ? '틀린 단어라' : c.heard ? '듣기 힌트를 써서' : c.hints ? `힌트를 ${c.hints}번 써서` : '한 번 고쳐 써서';
   return `${c.ok ? '정답이에요. ' : ''}${why} ${c.gap}분 뒤에 한 번 더 나와요.${c.ok ? '' : ' 내일 복습에도 나와요.'}`;
 }
-function shapeHtml(c) {
-  return c.ch.map((wd, k) => '<span class="slot">' + [...wd].map((ch, i) => '<i>' + (i < c.rev[k] || !/[a-z]/i.test(ch) ? esc(ch) : '') + '</i>').join('') + '</span>').join('')
-    + (c.ch.length > 1 ? `<span class="slotn">${c.ch.length}덩어리</span>` : '');
+/* 입력란 안에 남은 글자 수만큼 _ 를 보여 주고, 치는 대로 채워짐 */
+function ghostHtml(wd, v) {
+  v = String(v || '');
+  const rest = [...wd].slice(v.length).map(ch => /[a-z]/i.test(ch) ? '_' : ch).join('');
+  return `<i>${esc(v)}</i>${esc(rest)}`;
 }
+function syncGhosts() { const c = Q && Q.cur; if (!c) return; $$('#stage .cin').forEach(i => { const g = i.previousElementSibling; if (g && g.classList.contains('gh')) g.innerHTML = ghostHtml(c.ch[+i.dataset.k], i.value); }); }
 function renderQ() {
   const c = Q.cur, w = BY[c.id];
   quizBar();
@@ -488,12 +491,12 @@ function renderQ() {
   const base = norm(ans) !== norm(w.en), pk = POSK[w.pos] || w.pos;
   const tip = c.answered
     ? (base ? `${pk} · ${esc(w.ko)} · 기본형은 <b lang="en">${esc(w.en)}</b>이고, 이 문장에서는 <b lang="en">${esc(ans)}</b>로 써요.` : `${pk} · ${esc(w.ko)}`)
-    : `${pk} · ` + (c.hm ? `뜻: ${esc(w.ko)}` : (base ? '문장에 맞게 형태를 바꿔 써야 해요.' : '기본형 그대로 써요.'));
+    : `${pk} · ` + (base ? '문장에 맞게 형태를 바꿔 써야 해요.' : '기본형 그대로 써요.');
   let chips;
   if (!c.answered) {
     chips = c.ch.map((wd, k) => {
       const good = norm(c.vals[k]) === norm(wd);
-      return `<span class="fill${good ? ' ok' : ''}" data-n="${wd.replace(/[^a-z]/gi, '').length}글자"><input class="cin" data-k="${k}" type="text" lang="en" style="width:${Math.max(3, wd.length + 1)}ch" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="${k === c.ch.length - 1 ? 'done' : 'next'}" aria-label="빈칸 ${k + 1}${c.ch.length > 1 ? ' / ' + c.ch.length : ''}" value="${esc(c.vals[k])}"${good ? ' data-good="1"' : ''}></span>`;
+      return `<span class="fill gfill${good ? ' ok' : ''}" data-n="${wd.replace(/[^a-z]/gi, '').length}글자" style="--n:${wd.length}"><span class="gh" aria-hidden="true">${ghostHtml(wd, c.vals[k])}</span><input class="cin" data-k="${k}" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="${k === c.ch.length - 1 ? 'done' : 'next'}" aria-label="빈칸 ${k + 1}${c.ch.length > 1 ? ' / ' + c.ch.length : ''}" value="${esc(c.vals[k])}"${good ? ' data-good="1"' : ''}></span>`;
     }).join(' ');
   } else chips = c.ch.map(wd => `<span class="fill ${c.ok ? 'ok' : 'bad'}">${esc(wd)}</span>`).join(' ');
   const wc = weakWrong().length, r = S.rec[w.id];
@@ -501,7 +504,6 @@ function renderQ() {
     <div class="tqtop"><span class="tag">${esc(c.re ? `다시 보기 ${c.re}번째` : qLabel(c.k))}</span>${r && r.w ? `<span class="tag warn">틀린 적 ${r.w}번</span>` : ''}${c.answered ? `<span class="tag due">${esc(dueLabel(w.id))}</span>` : ''}</div>
     <p class="kos">${hlKo(w)}</p>
     <p class="big${c.answered ? '' : ' q'}" lang="en">${esc(m[1])}${chips}${esc(m[3])}</p>
-    ${!c.answered ? `<div class="shape" aria-hidden="true">${shapeHtml(c)}</div>` : ''}
     <p class="tip">${tip}</p>
     ${c.msg ? `<p class="msg" role="status">${esc(c.msg)}</p>` : ''}
     ${c.answered && !c.ok ? whyWrong(c, w) : ''}
@@ -510,7 +512,7 @@ function renderQ() {
   if (c.info) html += infoHtml(w);
   if (!c.answered) {
     const canLetter = c.ch.some((wd, k) => c.rev[k] < wd.length - 1);
-    html += `<div class="hints"><button class="hbtn" data-act="hint" ${c.hm && !canLetter ? 'disabled' : ''}>힌트${c.hints ? ` (${c.hints})` : ''}</button><button class="hbtn" data-act="heard">듣고 쓰기</button><button class="hbtn" data-act="info">단어 정보</button></div>`;
+    html += `<div class="hints"><button class="hbtn" data-act="hint" ${canLetter ? '' : 'disabled'}>힌트${c.hints ? ` (${c.hints})` : ''}</button><button class="hbtn" data-act="heard">듣고 쓰기</button><button class="hbtn" data-act="info">단어 정보</button></div>`;
   } else {
     html += `<div class="tools"><button class="tool" data-act="info" aria-pressed="${c.info}">단어 정보</button><button class="tool" data-act="wrongTab">오답 노트${wc ? ` <em>${wc}</em>` : ''}</button>${c.k === 'new' || c.k === 'extra' ? `<button class="tool" data-act="knownQ">이미 아는 단어</button>` : ''}</div>`;
   }
@@ -541,10 +543,11 @@ function onType(inp) {
   if (/\s/.test(inp.value) && k < c.ch.length - 1) {
     const [a, ...rest] = inp.value.split(/\s+/); inp.value = a;
     const nx = $$('#stage .cin')[k + 1]; if (nx && rest.join('')) nx.value = rest.join(' ');
-    grabTyped(); c.focus = k + 1; focusInput(k + 1); checkLive(); return;
+    grabTyped(); syncGhosts(); c.focus = k + 1; focusInput(k + 1); checkLive(); return;
   }
   sfx('key');
   c.vals[k] = inp.value;
+  syncGhosts();
   checkLive();
 }
 function checkLive() {
@@ -572,8 +575,7 @@ function submitType() {
 }
 function useHint() {
   const c = Q.cur; grabTyped(); sfx('hint');
-  if (!c.hm) { c.hm = 1; c.hints++; c.msg = ''; renderQ(); return; }
-  // 아직 덜 맞힌 덩어리에서 글자 하나씩 공개
+  // 누를 때마다 아직 덜 맞힌 덩어리의 글자를 앞에서부터 하나씩 공개 (첫 번째는 첫 글자)
   let k = c.ch.findIndex((wd, i) => norm(c.vals[i]) !== norm(wd) && c.rev[i] < wd.length - 1);
   if (k < 0) k = c.ch.findIndex((wd, i) => c.rev[i] < wd.length - 1);
   if (k < 0) return;
@@ -633,8 +635,8 @@ function finish() {
     ${Q.wrongList.length ? `<p class="qlabel">틀렸던 단어 ${Q.wrongList.length}개 · 내일 복습에 다시 나와요</p><div>${Q.wrongList.map(id => rowHtml(BY[id])).join('')}</div>` : ''}`;
   const ns = nextStep();
   let btn;
-  if (ns) btn = `<button class="btn" data-act="go">${esc(ns)}</button>`;
-  else if (!left && unseen().length) btn = `<button class="btn" data-act="extra">추가 어휘 ${S.meta.extraStep}개</button>`;
+  if (ns) btn = `<button class="btn" data-act="go">계속 학습하기</button>`;
+  else if (!left && unseen().length) btn = `<button class="btn" data-act="extra">추가 학습하기</button>`;
   sfoot.innerHTML = `<button class="btn ghost" data-act="close">홈으로</button>${btn || ''}`;
 }
 
@@ -663,7 +665,10 @@ function renderHome() {
     const cls = gd.has(d) ? 'goal' : days.has(d) ? 'did' : '';
     row += `<li class="${cls}${i === 0 ? ' now' : ''}"><span class="dd">${cls ? IC.check : ''}</span><small>${i === 0 ? '오늘' : dw}</small></li>`;
   }
-  $('#streakN').textContent = st ? `${st}일` : '시작 전';
+  const doneToday = days.has(today());
+  $('#streakN').textContent = st ? `${st}일째` : '0일';
+  $('#streakNote').textContent = doneToday ? `오늘까지 ${st}일 연속 학습했어요. 하루라도 쉬면 1일부터 다시 세요.`
+    : st ? `오늘 학습하면 ${st + 1}일 연속이에요. 오늘을 건너뛰면 1일부터 다시 세요.` : '오늘 학습하면 1일째가 돼요. 매일 이어서 해 보세요.';
   $('#week').innerHTML = row;
   // 목표 카드
   const pct = goalPct(), acc = accuracy(7);
@@ -675,25 +680,27 @@ function renderHome() {
   const nl = newLeft().length;
   const steps = [
     {t: '새 단어', s: `${T.ok.length} / ${cnt}${T.extra ? ` (추가 ${T.extra})` : ''}${T.learn.length ? ` · 다시 볼 단어 ${T.learn.length}개` : ''}`, d: !nl && !T.learn.length && T.batch.length > 0},
-    {t: '복습', s: n ? (nl && S.meta.mix ? `${n}개 · 새 단어 사이에 ${mixCount(nl)}개씩 섞여 나와요` : `${n}개 남음`) : (T.rv.length ? `완료 · ${T.rv.length}개` : '오늘은 없어요'), d: !n}
+    {t: '복습', s: n ? `${n}개 남음` : (T.rv.length ? `완료 · ${T.rv.length}개` : '오늘은 없어요'), d: !n}
   ];
   $('#steps').innerHTML = steps.map((x, i) => `<li class="${x.d ? 'done' : ''}"><span class="num">${x.d ? IC.check : i + 1}</span><b>${x.t}</b><span>${esc(x.s)}</span></li>`).join('');
   const ns = nextStep(), more = unseen().length;
   let btns = '';
-  if (ns) btns = `<button class="btn" data-act="go">${esc(ns)}</button>`;
-  else if (more) btns = `<button class="btn star" data-act="extra">★ 추가 어휘 ${S.meta.extraStep}개</button>`;
+  if (ns) btns = `<button class="btn" data-act="go">단어 학습 시작하기</button>`;
+  else if (more) btns = `<button class="btn star" data-act="extra">추가 학습하기</button>`;
   else btns = `<button class="btn" disabled>모든 단어를 배웠어요</button>`;
   const wc = weakWrong().length;
-  if (!ns && wc) btns += `<button class="btn ghost" data-act="drillWrong">오답 ${Math.min(wc, 40)}개 다시 풀기</button>`;
+  if (!ns && wc) btns += `<button class="btn ghost" data-act="drillWrong">다시 학습하기</button>`;
   $('#homeBtns').innerHTML = btns;
-  $('#chips').innerHTML = T.batch.map(id => `<span class="chip${T.ok.includes(id) ? ' ok' : ''}" lang="en">${esc(BY[id].en)}</span>`).join('');
-  // 내 어휘력
+  renderSettings();
+}
+/* 내 어휘력 (기록 탭) */
+function renderVocab() {
+  const T = S.meta.today;
   const recs = Object.values(S.rec), learned = recs.length, mast = recs.filter(r => r.iv >= MASTER).length, rest = W.length - learned;
   $('#vLearned').textContent = learned; $('#vMast').textContent = mast; $('#vTotal').textContent = W.length;
   $('#vBar').innerHTML = `<i class="m" style="width:${(mast / W.length * 100).toFixed(1)}%"></i><i class="l" style="width:${((learned - mast) / W.length * 100).toFixed(1)}%"></i>`;
   if (rest > 0) { const met = T.ok.length >= S.meta.goal, end = addD(today(), Math.ceil(rest / S.meta.goal) - (met ? 0 : 1)), [, m, d] = end.split('-'); $('#vEta').textContent = `하루 ${S.meta.goal}개씩이면 ${+m}월 ${+d}일쯤 모든 단어를 한 번씩 배워요.`; }
   else $('#vEta').textContent = '모든 단어를 한 번씩 배웠어요. 이제 복습으로 오래 기억하게 만들어요.';
-  renderSettings();
 }
 function renderGoalPick() {
   $('#goalPick').innerHTML = GOALS.map(g => `<button data-act="setGoal" data-g="${g}" aria-pressed="${g === S.meta.goal}">${g}</button>`).join('');
@@ -714,7 +721,7 @@ function renderWrong() {
   const ids = wrongIds();
   if (!ids.length) { $('#wrongBtn').innerHTML = ''; $('#wrongList').innerHTML = '<p class="empty">아직 틀린 단어가 없어요.</p>'; return; }
   const weak = weakWrong();
-  $('#wrongBtn').innerHTML = weak.length ? `<button class="btn" data-act="drillWrong">덜 익힌 오답 ${Math.min(weak.length, 40)}개 다시 풀기</button>` : '';
+  $('#wrongBtn').innerHTML = weak.length ? `<button class="btn" data-act="drillWrong">다시 학습하기</button>` : '';
   $('#wrongList').innerHTML = `<h3>${ids.length}개 · 덜 익힘 ${weak.length}개</h3>` + ids.map(id => rowHtml(BY[id], `<span class="badge">틀림 ${S.rec[id].w}</span>`)).join('');
 }
 function renderList() {
@@ -729,13 +736,14 @@ function renderRows() {
   let ws = LV.set >= 0 ? groupWords(LV.set) : W;
   if (LV.st !== 'all') ws = ws.filter(w => state(w.id) === LV.st);
   if (q) ws = ws.filter(w => w.en.toLowerCase().includes(q) || w.ko.includes(q));
-  $('#listBtn').innerHTML = LV.set >= 0 && !q ? `<button class="btn ghost" data-act="drillSet">이 묶음 단어로 빈칸 쓰기</button>` : '';
+  $('#listBtn').innerHTML = LV.set >= 0 && !q ? `<button class="btn ghost" data-act="drillSet">이 묶음 학습하기</button>` : '';
   const shown = ws.slice(0, 300);
   $('#listRows').innerHTML = ws.length ? shown.map(w => rowHtml(w)).join('') + (ws.length > shown.length ? `<p class="empty">${ws.length - shown.length}개가 더 있어요. 묶음을 고르거나 검색해 주세요.</p>` : '') : '<p class="empty">찾는 단어가 없어요.</p>';
 }
 function renderStats() {
   const recs = Object.values(S.rec), m = recs.filter(r => r.iv >= MASTER).length, acc = accuracy(30);
   $('#statsLead').textContent = `${W.length}단어 중 ${recs.length}개를 배웠어요.`;
+  renderVocab();
   $('#kpis').innerHTML = [[streak(), '일 연속', 1], [S.meta.goalDays.length, '일 목표 달성'], [m, '개 외움'], [acc === null ? '—' : acc + '%', '복습 정답률 (30일)']].map(([v, t, h]) => `<div class="kpi${h ? ' hot' : ''}"><b>${v}</b><span>${t}</span></div>`).join('');
   // 최근 7일 학습량
   let mx = 1; const past = [];
@@ -775,6 +783,11 @@ function importData(file) {
   };
   fr.readAsText(file);
 }
+
+/* ===== 설정 팝업 ===== */
+const setDlg = $('#setDlg');
+function openSet() { renderSettings(); setDlg.hidden = false; document.body.style.overflow = 'hidden'; const x = setDlg.querySelector('.x'); try { x && x.focus({preventScroll: true}); } catch (e) {} }
+function closeSet() { if (setDlg.hidden) return; setDlg.hidden = true; if (study.hidden) document.body.style.overflow = ''; const g = $('.gear'); try { g && g.focus({preventScroll: true}); } catch (e) {} }
 
 /* ===== 이벤트 ===== */
 document.addEventListener('click', e => {
@@ -822,12 +835,15 @@ document.addEventListener('click', e => {
   else if (a === 'drillSet' && LV.set >= 0) startQuiz('drill', groupWords(LV.set).map(w => w.id));
   else if (a === 'lset') { LV.set = +el.dataset.s; renderList(); }
   else if (a === 'lst') { LV.st = el.dataset.k; renderList(); }
+  else if (a === 'openSet') openSet();
+  else if (a === 'closeSet') closeSet();
   else if (a === 'export') exportData();
   else if (a === 'import') $('#importFile').click();
 });
 stage.addEventListener('input', e => { if (e.target.classList.contains('cin')) onType(e.target); });
 stage.addEventListener('focusin', e => { if (e.target.classList.contains('cin') && Q && Q.cur) Q.cur.focus = +e.target.dataset.k; });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !setDlg.hidden) { closeSet(); return; }
   if (study.hidden || !Q || e.isComposing) return;
   if (e.key === 'Escape') { closeStudy(); return; }
   if (Q.kind === 'cards') {
@@ -857,7 +873,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ===== 시작 ===== */
 // 화면(index.html)과 코드(app.js)의 버전이 다르면 예전 파일이 섞여 있는 것이므로 한 번 새로 받음
-const APPV = '8';
+const APPV = '9';
 function repairBox(msg) {
   const box = $('#homeBtns'); if (!box) return;
   box.innerHTML = `<p class="err">${esc(msg)}</p><button class="btn" id="repairBtn">새 버전으로 다시 불러오기</button>`;

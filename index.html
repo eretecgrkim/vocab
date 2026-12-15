@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-v="8">
+<html lang="ko" data-v="9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -18,6 +18,7 @@
 --brown:light-dark(#a8551b,#e8a06a);--mag:light-dark(#d6127e,#ff62ae);--onmag:light-dark(#ffffff,#1a0711);
 --ok:light-dark(#17774a,#62d69e);--okbg:light-dark(#e1f3e8,#16392b);--bad:light-dark(#bf2339,#ff808a);--badbg:light-dark(#fbe4e7,#45202a);
 --tip:light-dark(#fdf0c8,#3a3218);
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","Noto Sans Mono",monospace;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -225,6 +226,26 @@ s{color:var(--bad)}
 .cmprow del{text-decoration:line-through;background:var(--badbg);color:var(--bad);border-radius:3px}
 .cmprow ins{text-decoration:underline 3px;text-underline-offset:3px;background:var(--okbg);color:var(--ok);border-radius:3px}
 .cmp .why{margin:2px 0 0;font-size:15px;line-height:1.55}
+/* v9: 설정 팝업, 홈 한 화면, 입력란 안 빈칸 */
+#v-home .hero{padding-bottom:calc(78px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.top .tr{display:flex;align-items:center;gap:10px}
+.gear{width:38px;height:38px}
+.goalcard .streak{padding:16px 0 0;margin:18px 0 0;border-top:1px solid var(--line)}
+.goalcard .streak .hd{font-size:17px;margin-bottom:10px}
+.snote{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheetbg{position:absolute;inset:0;background:rgb(0 0 0 / .45)}
+.sheetin{position:relative;background:var(--card);width:100%;max-width:720px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box}
+.sheethd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheethd h2{margin:0;font-size:24px}
+.sgrp h3{margin:18px 0 0;font-size:15px;color:var(--mute)}
+.sgrp .field:first-of-type{margin-top:8px}
+.fill.gfill{display:inline-grid;vertical-align:bottom}
+.gfill>.gh,.gfill>.cin{grid-area:1/1;font:800 clamp(22px,6vw,28px)/1.4 var(--mono);letter-spacing:.12em;padding:0 2px;margin:0;text-indent:0}
+.gh{white-space:pre;color:var(--mute);pointer-events:none;text-align:left;font-weight:600}
+.gh i{font-style:normal;visibility:hidden}
+.gfill .cin{border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:transparent;position:relative;z-index:1;width:calc((var(--n) + 1) * (1ch + .12em));max-width:70vw;box-sizing:content-box}
+.vocab{margin:16px 0 4px}
 </style>
 </head>
 <body>
@@ -232,12 +253,8 @@ s{color:var(--bad)}
   <header class="hero">
     <svg class="topo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M100 22c40 0 70 30 72 70s-28 82-74 84-76-34-74-80 36-74 76-74z"/><path d="M101 42c30 0 52 22 53 52s-21 61-55 62-57-25-55-59 27-55 57-55z"/><path d="M102 62c20 0 34 15 35 34s-14 40-36 41-37-17-36-39 17-36 37-36z"/><path d="M103 82c10 0 17 7 17 17s-7 19-17 19-18-8-17-19 7-17 17-17z"/></svg>
     <div class="wrap">
-      <div class="top"><span>토익·비즈니스 영단어</span><span id="dateLine"></span></div>
+      <div class="top"><span>토익·비즈니스 영단어</span><span class="tr"><span id="dateLine"></span><button class="pen gear" data-act="openSet" aria-label="설정 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
       <h1>오늘의 어휘</h1>
-      <div class="panel streak">
-        <p class="hd"><span>연속 학습</span><em id="streakN">불러오는 중</em></p>
-        <ul class="week" id="week" aria-label="최근 7일 학습. 진한 색은 목표 달성, 연한 색은 학습한 날"></ul>
-      </div>
       <div class="panel goalcard">
         <p class="acc" id="acc"></p>
         <div class="gtop">
@@ -247,41 +264,14 @@ s{color:var(--bad)}
         <div class="goalpick" id="goalPick" hidden aria-label="하루 목표 고르기"></div>
         <ol class="steps" id="steps"></ol>
         <div id="homeBtns"><p class="note" id="bootMsg">단어를 불러오는 중이에요. 계속 이 글자만 보이면 앱을 완전히 닫았다가 다시 열어 주세요.</p></div>
-        <div class="chips" id="chips" aria-label="오늘의 새 단어"></div>
+        <div class="streak" id="streakBox">
+          <p class="hd"><span>연속 학습</span><em id="streakN">불러오는 중</em></p>
+          <ul class="week" id="week" aria-label="최근 7일 학습. 진한 색은 목표 달성, 연한 색은 학습한 날"></ul>
+          <p class="snote" id="streakNote"></p>
+        </div>
       </div>
     </div>
   </header>
-  <main class="wrap">
-    <div class="panel vocab">
-      <h3 style="margin:0">내 어휘력</h3>
-      <div class="nums"><div><b id="vLearned">0</b>배운 단어</div><div><b id="vMast">0</b>외운 단어</div><div><b id="vTotal">0</b>전체</div></div>
-      <div class="vbar" id="vBar"></div>
-      <p class="note" id="vEta"></p>
-    </div>
-    <details class="panel">
-      <summary>학습 설정</summary>
-      <label class="field"><span>새 단어는 카드로 먼저 보기</span><input type="checkbox" id="optCards"></label>
-      <label class="field"><span>새 단어에 섞는 복습</span><select id="optMix"><option value="0">섞지 않기 (새 단어 뒤에 따로)</option><option value="20">새 단어의 20%</option><option value="30">새 단어의 30%</option><option value="50">새 단어의 50%</option></select></label>
-      <label class="field"><span>추가 어휘 한 번에</span><select id="optExtra"><option value="5">5개</option><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option></select></label>
-      <label class="field"><span>입력·정답 효과음</span><input type="checkbox" id="optSfx"></label>
-      <p class="note">하루 목표는 새로 맞힐 단어 수예요. 복습할 단어는 목표와 별개로 먼저 나와요.</p>
-    </details>
-    <details class="panel">
-      <summary>소리 설정</summary>
-      <label class="field"><span>카드와 정답에서 자동으로 발음 듣기</span><input type="checkbox" id="optAuto"></label>
-      <label class="field"><span>말하기 속도</span><select id="optRate"><option value="0.8">느리게</option><option value="1">보통</option><option value="1.2">빠르게</option></select></label>
-      <label class="field"><span>목소리</span><select id="optVoice"><option value="">자동 (미국 영어)</option></select></label>
-      <div class="field"><span id="sndStat">소리를 확인하는 중이에요.</span><button class="hbtn" data-act="sndTest">소리 테스트</button></div>
-      <p class="note">휴대폰에 설치된 영어 목소리로 읽어요. 소리가 안 나면 무음 모드와 미디어 볼륨을 확인해 주세요.</p>
-    </details>
-    <details class="panel">
-      <summary>기록 백업</summary>
-      <p class="note">학습 기록은 이 휴대폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우기 전이나 기기를 바꿀 때 파일로 내보내 두세요.</p>
-      <div class="field"><span>기록을 파일로 저장</span><button class="hbtn" data-act="export">내보내기</button></div>
-      <div class="field"><span>저장한 파일에서 기록 복원</span><button class="hbtn" data-act="import">불러오기</button></div>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </details>
-  </main>
 </section>
 <section id="v-wrong" hidden>
   <main class="wrap">
@@ -310,6 +300,12 @@ s{color:var(--bad)}
   <main class="wrap">
     <h2>학습 기록</h2>
     <p class="lead" id="statsLead"></p>
+    <div class="panel vocab">
+      <h3 style="margin:0">내 어휘력</h3>
+      <div class="nums"><div><b id="vLearned">0</b>배운 단어</div><div><b id="vMast">0</b>외운 단어</div><div><b id="vTotal">0</b>전체</div></div>
+      <div class="vbar" id="vBar"></div>
+      <p class="note" id="vEta"></p>
+    </div>
     <div class="kpis" id="kpis"></div>
     <h3>최근 7일 학습량</h3>
     <div class="week7" id="week7"></div>
@@ -333,11 +329,37 @@ s{color:var(--bad)}
 </nav>
 
 <div id="toast" class="toast" role="status" hidden></div>
+<div id="setDlg" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="sheetbg" data-act="closeSet"></div>
+  <div class="sheetin">
+    <div class="sheethd"><h2 id="setT">설정</h2><button class="x" data-act="closeSet" aria-label="닫기">×</button></div>
+    <section class="sgrp"><h3>학습</h3>
+      <label class="field"><span>새 단어는 카드로 먼저 보기</span><input type="checkbox" id="optCards"></label>
+      <label class="field"><span>새 단어에 섞는 복습</span><select id="optMix"><option value="0">섞지 않기 (새 단어 뒤에 따로)</option><option value="20">새 단어의 20%</option><option value="30">새 단어의 30%</option><option value="50">새 단어의 50%</option></select></label>
+      <label class="field"><span>추가 어휘 한 번에</span><select id="optExtra"><option value="5">5개</option><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option></select></label>
+      <label class="field"><span>입력·정답 효과음</span><input type="checkbox" id="optSfx"></label>
+      <p class="note">하루 목표는 새로 맞힐 단어 수예요. 복습할 단어는 새 단어 사이에 고른 비율만큼 섞여 나와요.</p>
+    </section>
+    <section class="sgrp"><h3>소리</h3>
+      <label class="field"><span>카드와 정답에서 자동으로 발음 듣기</span><input type="checkbox" id="optAuto"></label>
+      <label class="field"><span>말하기 속도</span><select id="optRate"><option value="0.8">느리게</option><option value="1">보통</option><option value="1.2">빠르게</option></select></label>
+      <label class="field"><span>목소리</span><select id="optVoice"><option value="">자동 (미국 영어)</option></select></label>
+      <div class="field"><span id="sndStat">소리를 확인하는 중이에요.</span><button class="hbtn" data-act="sndTest">소리 테스트</button></div>
+      <p class="note">휴대폰에 설치된 영어 목소리로 읽어요. 소리가 안 나면 무음 모드와 미디어 볼륨을 확인해 주세요.</p>
+    </section>
+    <section class="sgrp"><h3>기록 백업</h3>
+      <p class="note">학습 기록은 이 휴대폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우기 전이나 기기를 바꿀 때 파일로 내보내 두세요.</p>
+      <div class="field"><span>기록을 파일로 저장</span><button class="hbtn" data-act="export">내보내기</button></div>
+      <div class="field"><span>저장한 파일에서 기록 복원</span><button class="hbtn" data-act="import">불러오기</button></div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </section>
+  </div>
+</div>
 <div id="study" hidden role="dialog" aria-modal="true" aria-label="학습">
   <div class="sbar"><button class="x" data-act="close" aria-label="닫기">×</button><div class="prog"><i id="progI"></i></div><span class="cnt" id="cnt"></span></div>
   <div class="stage" id="stage"></div>
   <div class="sfoot" id="sfoot"></div>
 </div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
